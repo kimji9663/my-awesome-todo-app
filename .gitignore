@@ -11,7 +11,7 @@ next.user-config.*
 .env
 .env*.local
 
-# SQLite (Prisma)
+# SQLite (예전 Prisma 개발 DB)
 prisma/*.db
 prisma/*.db-journal
 

@@ -22,7 +22,7 @@ export async function middleware(request: NextRequest) {
   }
 
   // `public/` 정적 파일 (확장자 있는 경로는 로그인 없이 제공)
-  if (!pathname.startsWith("/api") && /\.[a-z0-9]+$/i.test(pathname)) {
+  if (/\.[a-z0-9]+$/i.test(pathname)) {
     return NextResponse.next();
   }
 
@@ -40,14 +40,7 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  if (pathname.startsWith("/api/auth")) {
-    return NextResponse.next();
-  }
-
   if (!token) {
-    if (pathname.startsWith("/api")) {
-      return NextResponse.json({ error: "인증이 필요합니다." }, { status: 401 });
-    }
     return NextResponse.redirect(new URL("/login", request.url));
   }
 
@@ -55,13 +48,12 @@ export async function middleware(request: NextRequest) {
     await jwtVerify(token, getSecretBytes());
     return NextResponse.next();
   } catch {
-    if (pathname.startsWith("/api")) {
-      return NextResponse.json({ error: "인증이 필요합니다." }, { status: 401 });
-    }
     return NextResponse.redirect(new URL("/login", request.url));
   }
 }
 
+// /api/* 는 Spring Boot 백엔드로 넘어가고 인증도 백엔드가 검사하므로 제외.
+// 페이지 이동만 여기서 확인 (백엔드와 같은 AUTH_SECRET 으로 토큰 검증)
 export const config = {
-  matcher: ["/((?!_next/static|_next/image).*)"],
+  matcher: ["/((?!api/|_next/static|_next/image).*)"],
 };
