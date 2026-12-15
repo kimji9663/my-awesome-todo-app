@@ -1,0 +1,26 @@
+# Render Blueprint — Render 대시보드에서 New > Blueprint 로 이 레포를 연결하면 이 설정대로 서비스 생성
+# 값이 비밀인 환경변수(sync: false)는 생성할 때 Render 화면에서 직접 입력
+services:
+  - type: web
+    name: todo-backend
+    runtime: docker
+    plan: free
+    region: singapore
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/auth/me
+    # backend/ 아래가 바뀔 때만 다시 배포
+    buildFilter:
+      paths:
+        - backend/**
+    envVars:
+      - key: DB_URL
+        sync: false # 예: jdbc:postgresql://<neon-host>/neondb?sslmode=require
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: AUTH_SECRET
+        sync: false # Vercel 의 AUTH_SECRET 과 같은 값
+      - key: COOKIE_SECURE
+        value: "true"

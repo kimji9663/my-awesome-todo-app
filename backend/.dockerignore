@@ -1,0 +1,10 @@
+# 이미지에 넣지 않을 것 (비밀 값, 빌드 결과물)
+.env
+local-db-setup.sql
+build/
+.gradle/
+bin/
+out/
+.idea/
+*.iml
+HELP.md
