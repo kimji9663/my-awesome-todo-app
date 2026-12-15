@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: backend
+  # backend/.env 파일의 값을 환경변수처럼 읽음 (없으면 무시)
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/todo}
+    username: ${DB_USERNAME:todo}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      # 개발 중에는 엔티티에 맞춰 테이블 자동 생성/수정. 운영 전에는 validate + 마이그레이션 도구로 변경
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: Asia/Seoul
+    show-sql: true
+
+server:
+  port: 8080
+
+app:
+  auth:
+    # 세션 JWT 서명 키 (HS256, 32자 이상). Next.js 의 AUTH_SECRET 과 같은 값
+    secret: ${AUTH_SECRET}
+    # 운영(HTTPS)에서는 true — 기존 앱의 secure: NODE_ENV === "production"
+    cookie-secure: ${COOKIE_SECURE:false}
